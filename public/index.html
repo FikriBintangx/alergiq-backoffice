@@ -417,7 +417,17 @@
     }
 
     @media (max-width: 768px) {
-      body { overflow-x: hidden; }
+      html, body {
+        width: 100%;
+        max-width: 100vw;
+        overflow-x: hidden;
+        display: block;
+      }
+      .workspace, .content, .table-card, .table-scroll {
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+      }
       .menu-btn { display: inline-flex; }
       .sidebar {
         position: fixed;
@@ -425,6 +435,7 @@
         top: 0;
         bottom: 0;
         width: 272px;
+        max-width: 82vw;
         z-index: 40;
         transform: translateX(-100%);
         transition: transform 0.22s ease;
@@ -432,32 +443,39 @@
       .sidebar.open { transform: translateX(0); }
       .topbar {
         height: auto;
-        min-height: 60px;
+        min-height: 58px;
         padding: 10px 14px;
         flex-wrap: wrap;
         gap: 10px;
       }
+      .topbar-left { width: 100%; }
       .page-heading h1 { font-size: 15.5px; }
       .page-heading p { display: none; }
       .topbar-actions {
         width: 100%;
-        display: grid;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
+        display: flex;
+        flex-wrap: wrap;
         gap: 6px;
       }
       .topbar-actions .btn {
+        flex: 1 1 auto;
         justify-content: center;
-        padding: 0 8px;
+        padding: 0 10px;
         font-size: 11.5px;
         height: 34px;
+        white-space: nowrap;
       }
-      .content { padding: 14px; gap: 14px; }
-      .kpi-grid { gap: 10px; }
-      .kpi-card { padding: 12px 14px; }
-      .kpi-value { font-size: 20px; }
+      .content { padding: 12px; gap: 12px; }
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+      .kpi-card { padding: 12px; min-width: 0; }
+      .kpi-label { font-size: 11px; }
+      .kpi-value { font-size: 19px; }
+      .kpi-sub { font-size: 10.5px; }
       .table-toolbar { padding: 12px; flex-direction: column; align-items: stretch; }
       .search-input { max-width: 100%; }
       .table-toolbar .btn { width: 100%; justify-content: center; }
+      .table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+      table { min-width: 680px; }
       .modal { padding: 16px; max-height: 90vh; }
     }
   </style>
