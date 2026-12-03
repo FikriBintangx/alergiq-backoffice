@@ -7,6 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
   <style>
     :root {
       --bg: #f8fafc;
@@ -23,14 +24,8 @@
       --teal-500: #14b8a6;
       --teal-600: #0d9488;
       --teal-700: #0f766e;
-      --emerald-50: #ecfdf5;
-      --emerald-600: #059669;
-      --amber-50: #fffbeb;
-      --amber-600: #d97706;
       --rose-50: #fff1f2;
       --rose-600: #e11d48;
-      --sky-50: #f0f9ff;
-      --sky-600: #0284c7;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -42,9 +37,9 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    /* Sidebar (Slate-900 Clinical) */
+    /* Sidebar */
     .sidebar {
-      width: 268px;
+      width: 256px;
       background: var(--sidebar-bg);
       color: #f8fafc;
       display: flex;
@@ -56,50 +51,49 @@
       height: 100vh;
     }
     .sidebar-brand {
-      padding: 20px 18px 16px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 18px 16px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 11px;
     }
     .brand-icon {
-      width: 38px;
-      height: 38px;
-      border-radius: 10px;
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
       background: linear-gradient(135deg, var(--teal-500), var(--teal-700));
       display: flex;
       align-items: center;
       justify-content: center;
       font-weight: 800;
-      font-size: 16px;
-      color: #ffffff;
+      font-size: 14px;
+      color: #fff;
       flex-shrink: 0;
-      box-shadow: 0 4px 12px rgba(13, 148, 136, 0.35);
     }
-    .brand-title { font-weight: 800; font-size: 16px; letter-spacing: -0.02em; }
-    .brand-sub { font-size: 11.5px; color: #94a3b8; margin-top: 1px; }
+    .brand-title { font-weight: 800; font-size: 15px; letter-spacing: -0.02em; }
+    .brand-sub { font-size: 11px; color: #94a3b8; }
 
     .sidebar-nav {
-      padding: 16px 12px;
+      padding: 14px 10px;
       flex: 1;
       overflow-y: auto;
       display: flex;
       flex-direction: column;
-      gap: 4px;
+      gap: 3px;
     }
     .nav-section {
-      font-size: 10.5px;
+      font-size: 10px;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.08em;
       color: #64748b;
-      padding: 8px 10px 6px;
+      padding: 10px 10px 4px;
     }
     .tab-btn {
       width: 100%;
       text-align: left;
-      padding: 10px 12px;
-      border-radius: 10px;
+      padding: 9px 11px;
+      border-radius: 9px;
       border: 1px solid transparent;
       background: transparent;
       color: #cbd5e1;
@@ -112,7 +106,7 @@
       justify-content: space-between;
       transition: all 0.15s ease;
     }
-    .tab-btn:hover { background: var(--sidebar-hover); color: #ffffff; }
+    .tab-btn:hover { background: var(--sidebar-hover); color: #fff; }
     .tab-btn.active {
       background: rgba(20, 184, 166, 0.15);
       border-color: rgba(20, 184, 166, 0.35);
@@ -127,14 +121,11 @@
       background: rgba(255, 255, 255, 0.08);
       color: #94a3b8;
     }
-    .tab-btn.active .tab-badge {
-      background: rgba(20, 184, 166, 0.25);
-      color: #99f6e4;
-    }
+    .tab-btn.active .tab-badge { background: rgba(20, 184, 166, 0.25); color: #99f6e4; }
 
     .sidebar-footer {
-      padding: 14px 16px;
-      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 12px 16px;
+      border-top: 1px solid rgba(255, 255, 255, 0.07);
       font-size: 11.5px;
       color: #94a3b8;
       display: flex;
@@ -148,18 +139,13 @@
       flex-shrink: 0;
     }
 
-    /* Main Workspace */
-    .workspace {
-      flex: 1;
-      min-width: 0;
-      display: flex;
-      flex-direction: column;
-    }
+    /* Workspace */
+    .workspace { flex: 1; min-width: 0; display: flex; flex-direction: column; }
     .topbar {
-      height: 64px;
+      height: 60px;
       background: var(--surface);
       border-bottom: 1px solid var(--border);
-      padding: 0 28px;
+      padding: 0 24px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -167,14 +153,22 @@
       top: 0;
       z-index: 20;
     }
-    .page-heading h1 { font-size: 17px; font-weight: 700; letter-spacing: -0.02em; color: var(--text); }
-    .page-heading p { font-size: 12px; color: var(--muted); }
-    .topbar-actions { display: flex; align-items: center; gap: 10px; }
+    .topbar-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
+    .page-heading { min-width: 0; }
+    .page-heading h1 {
+      font-size: 16.5px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .topbar-actions { display: flex; align-items: center; gap: 8px; }
 
     .btn {
-      height: 36px;
-      padding: 0 14px;
-      border-radius: 9px;
+      height: 34px;
+      padding: 0 12px;
+      border-radius: 8px;
       border: 1px solid var(--border);
       background: var(--surface);
       color: var(--text);
@@ -190,32 +184,24 @@
     }
     .btn:hover { background: var(--surface-muted); border-color: var(--border-strong); }
     .btn:active { transform: scale(0.98); }
-    .btn-primary {
-      background: var(--teal-600);
-      color: #ffffff;
-      border-color: var(--teal-600);
-    }
+    .btn-primary { background: var(--teal-600); color: #fff; border-color: var(--teal-600); }
     .btn-primary:hover { background: var(--teal-700); border-color: var(--teal-700); }
-    .btn-soft {
-      background: var(--teal-50);
-      color: var(--teal-700);
-      border-color: var(--teal-100);
-    }
+    .btn-soft { background: var(--teal-50); color: var(--teal-700); border-color: var(--teal-100); }
     .btn-soft:hover { background: var(--teal-100); }
 
     .content {
-      padding: 24px 28px;
+      padding: 22px 24px;
       display: flex;
       flex-direction: column;
-      gap: 20px;
+      gap: 18px;
       flex: 1;
     }
 
-    /* KPI Row */
+    /* Dashboard */
     .kpi-grid {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 14px;
+      gap: 12px;
     }
     .kpi-card {
       background: var(--surface);
@@ -224,19 +210,69 @@
       padding: 16px 18px;
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 4px;
     }
     .kpi-label { font-size: 12px; font-weight: 600; color: var(--muted); }
     .kpi-value {
       font-family: 'JetBrains Mono', monospace;
-      font-size: 24px;
+      font-size: 26px;
       font-weight: 700;
       color: var(--text);
       font-variant-numeric: tabular-nums;
+      letter-spacing: -0.02em;
     }
     .kpi-sub { font-size: 11.5px; color: var(--teal-700); font-weight: 500; }
 
-    /* Table Card */
+    .charts-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .chart-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      min-width: 0;
+    }
+    .chart-card.full { grid-column: 1 / -1; }
+    .chart-header { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+    .chart-title { font-size: 14px; font-weight: 700; color: var(--text); }
+    .chart-sub { font-size: 11.5px; color: var(--muted); }
+    .chart-box { position: relative; height: 240px; width: 100%; }
+
+    .redflag-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .redflag-item {
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid #fecdd3;
+      background: var(--rose-50);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .redflag-top { display: flex; align-items: center; gap: 8px; }
+    .redflag-id {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--rose-600);
+    }
+    .redflag-lvl {
+      font-size: 10.5px;
+      font-weight: 600;
+      padding: 1px 7px;
+      border-radius: 99px;
+      background: #ffe4e6;
+      color: var(--rose-600);
+    }
+    .redflag-text { font-size: 12.5px; font-weight: 600; color: var(--text); line-height: 1.4; }
+    .redflag-act { font-size: 11.5px; color: var(--muted); line-height: 1.4; }
+
+    /* Table View */
     .table-card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -247,20 +283,20 @@
       flex: 1;
     }
     .table-toolbar {
-      padding: 14px 18px;
+      padding: 14px 16px;
       border-bottom: 1px solid var(--border);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
       flex-wrap: wrap;
     }
     .search-input {
       height: 36px;
       width: 100%;
-      max-width: 400px;
+      max-width: 380px;
       padding: 0 12px;
-      border-radius: 9px;
+      border-radius: 8px;
       border: 1px solid var(--border);
       background: var(--bg);
       color: var(--text);
@@ -268,9 +304,8 @@
       font-size: 13px;
       outline: none;
     }
-    .search-input:focus { border-color: var(--teal-600); background: #ffffff; }
-
-    .table-scroll { overflow: auto; flex: 1; }
+    .search-input:focus { border-color: var(--teal-600); background: #fff; }
+    .table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; flex: 1; }
     table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
     thead th {
       position: sticky;
@@ -279,19 +314,19 @@
       color: var(--muted);
       font-weight: 700;
       text-align: left;
-      padding: 11px 14px;
+      padding: 10px 14px;
       border-bottom: 1px solid var(--border);
       white-space: nowrap;
       font-size: 11px;
       text-transform: uppercase;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.04em;
     }
     tbody td {
-      padding: 12px 14px;
+      padding: 11px 14px;
       border-bottom: 1px solid var(--border);
       vertical-align: top;
       max-width: 280px;
-      line-height: 1.5;
+      line-height: 1.45;
       color: #334155;
     }
     tbody tr:hover { background: #f8fafc; }
@@ -299,7 +334,7 @@
       font-family: 'JetBrains Mono', monospace;
       font-size: 11.5px;
       font-weight: 600;
-      padding: 3px 8px;
+      padding: 2px 8px;
       border-radius: 6px;
       background: var(--teal-50);
       color: var(--teal-700);
@@ -318,7 +353,7 @@
     }
     .edit-btn:hover { border-color: var(--teal-600); color: var(--teal-700); background: var(--teal-50); }
 
-    /* Modal */
+    /* Modal & Toast */
     .modal-backdrop {
       position: fixed; inset: 0;
       background: rgba(15, 23, 42, 0.55);
@@ -327,29 +362,29 @@
       align-items: center;
       justify-content: center;
       z-index: 50;
-      padding: 20px;
+      padding: 18px;
     }
     .modal-backdrop.open { display: flex; }
     .modal {
       width: 100%;
-      max-width: 560px;
+      max-width: 540px;
       max-height: 86vh;
       overflow: auto;
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 22px;
+      border-radius: 14px;
+      padding: 20px;
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 12px;
       box-shadow: 0 20px 50px rgba(15, 23, 42, 0.2);
     }
-    .modal h3 { font-size: 16px; font-weight: 700; color: var(--text); }
-    .field { display: flex; flex-direction: column; gap: 5px; }
-    .field label { font-size: 11.5px; font-weight: 600; color: var(--muted); font-family: 'JetBrains Mono', monospace; }
+    .modal h3 { font-size: 15.5px; font-weight: 700; }
+    .field { display: flex; flex-direction: column; gap: 4px; }
+    .field label { font-size: 11px; font-weight: 600; color: var(--muted); font-family: 'JetBrains Mono', monospace; }
     .field input, .field textarea {
       width: 100%;
-      padding: 9px 11px;
+      padding: 8px 10px;
       border-radius: 8px;
       border: 1px solid var(--border);
       background: var(--bg);
@@ -358,20 +393,19 @@
       font-size: 13px;
       outline: none;
     }
-    .field input:focus, .field textarea:focus { border-color: var(--teal-600); background: #ffffff; }
-    .modal-footer { display: flex; justify-content: flex-end; gap: 8px; margin-top: 6px; }
+    .field input:focus, .field textarea:focus { border-color: var(--teal-600); background: #fff; }
+    .modal-footer { display: flex; justify-content: flex-end; gap: 8px; margin-top: 4px; }
 
     .toast {
       position: fixed;
-      bottom: 22px;
-      right: 22px;
-      padding: 11px 16px;
+      bottom: 20px;
+      right: 20px;
+      padding: 10px 15px;
       border-radius: 10px;
       background: var(--sidebar-bg);
-      color: #ffffff;
+      color: #fff;
       font-size: 12.5px;
       font-weight: 500;
-      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.25);
       display: none;
       z-index: 60;
     }
@@ -379,10 +413,8 @@
 
     .menu-btn {
       display: none;
-      width: 36px;
-      height: 36px;
-      min-width: 36px;
-      min-height: 36px;
+      width: 36px; height: 36px;
+      min-width: 36px; min-height: 36px;
       aspect-ratio: 1 / 1;
       flex-shrink: 0;
       padding: 0;
@@ -397,91 +429,49 @@
     }
     .sidebar-overlay {
       display: none;
-      position: fixed;
-      inset: 0;
+      position: fixed; inset: 0;
       background: rgba(15, 23, 42, 0.55);
       backdrop-filter: blur(2px);
       z-index: 35;
     }
     .sidebar-overlay.open { display: block; }
-    .topbar-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
-    .page-heading { min-width: 0; }
-    .page-heading h1 { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .table-scroll { -webkit-overflow-scrolling: touch; }
+    .hidden { display: none !important; }
 
     @media (max-width: 1024px) {
       .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .sidebar { width: 230px; }
-      .topbar { padding: 0 18px; }
-      .content { padding: 18px; }
+      .charts-grid, .redflag-list { grid-template-columns: 1fr; }
+      .sidebar { width: 224px; }
     }
 
     @media (max-width: 768px) {
-      html, body {
-        width: 100%;
-        max-width: 100vw;
-        overflow-x: hidden;
-        display: block;
-      }
-      .workspace, .content, .table-card, .table-scroll {
-        width: 100%;
-        max-width: 100%;
-        min-width: 0;
-      }
+      html, body { width: 100%; max-width: 100vw; overflow-x: hidden; display: block; }
+      .workspace, .content, .table-card, .table-scroll, .chart-card { width: 100%; max-width: 100%; min-width: 0; }
       .menu-btn { display: inline-flex; }
       .sidebar {
-        position: fixed;
-        left: 0;
-        top: 0;
-        bottom: 0;
-        width: 272px;
-        max-width: 82vw;
-        z-index: 40;
+        position: fixed; left: 0; top: 0; bottom: 0;
+        width: 268px; max-width: 82vw; z-index: 40;
         transform: translateX(-100%);
         transition: transform 0.22s ease;
       }
       .sidebar.open { transform: translateX(0); }
-      .topbar {
-        height: auto;
-        min-height: 58px;
-        padding: 10px 14px;
-        flex-wrap: wrap;
-        gap: 10px;
-      }
+      .topbar { height: auto; min-height: 56px; padding: 10px 14px; flex-wrap: wrap; gap: 8px; }
       .topbar-left { width: 100%; }
-      .page-heading h1 { font-size: 15.5px; }
-      .page-heading p { display: none; }
-      .topbar-actions {
-        width: 100%;
-        display: flex;
-        flex-wrap: wrap;
-        gap: 6px;
-      }
-      .topbar-actions .btn {
-        flex: 1 1 auto;
-        justify-content: center;
-        padding: 0 10px;
-        font-size: 11.5px;
-        height: 34px;
-        white-space: nowrap;
-      }
-      .content { padding: 12px; gap: 12px; }
-      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-      .kpi-card { padding: 12px; min-width: 0; }
-      .kpi-label { font-size: 11px; }
-      .kpi-value { font-size: 19px; }
-      .kpi-sub { font-size: 10.5px; }
+      .topbar-actions { width: 100%; display: flex; flex-wrap: wrap; gap: 6px; }
+      .topbar-actions .btn { flex: 1 1 auto; justify-content: center; padding: 0 10px; font-size: 11.5px; height: 34px; white-space: nowrap; }
+      .content { padding: 14px; gap: 14px; }
+      .kpi-card { padding: 12px 14px; }
+      .kpi-value { font-size: 21px; }
+      .chart-box { height: 220px; }
       .table-toolbar { padding: 12px; flex-direction: column; align-items: stretch; }
       .search-input { max-width: 100%; }
       .table-toolbar .btn { width: 100%; justify-content: center; }
-      .table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
-      table { min-width: 680px; }
-      .modal { padding: 16px; max-height: 90vh; }
+      table { min-width: 660px; }
     }
   </style>
 </head>
 <body>
   <div id="sidebarOverlay" class="sidebar-overlay" onclick="toggleSidebar(false)"></div>
+
   <aside id="sidebar" class="sidebar">
     <div class="sidebar-brand">
       <div class="brand-icon">AQ</div>
@@ -492,13 +482,19 @@
     </div>
 
     <nav class="sidebar-nav">
-      <div class="nav-section">Knowledge Base (Sheets)</div>
+      <div class="nav-section">Ringkasan</div>
+      <button id="navDashboard" class="tab-btn active" onclick="showDashboard()">
+        <span>Dashboard</span>
+        <span class="tab-badge">Grafik</span>
+      </button>
+
+      <div class="nav-section">Dataset Sheets (6)</div>
       <div id="tabList"></div>
     </nav>
 
     <div class="sidebar-footer">
       <span class="live-dot"></span>
-      <span id="sourceLabel">Menghubungkan ke Sheets...</span>
+      <span id="sourceLabel">Menghubungkan...</span>
     </div>
   </aside>
 
@@ -507,44 +503,81 @@
       <div class="topbar-left">
         <button class="menu-btn" aria-label="Buka menu" onclick="toggleSidebar(true)">☰</button>
         <div class="page-heading">
-          <h1 id="activeTitle">Penyakit Kulit & Alergi</h1>
-          <p>Live terhubung ke Google Sheets & Flutter `allergens.json`</p>
+          <h1 id="activeTitle">Dashboard Ringkasan</h1>
         </div>
       </div>
       <div class="topbar-actions">
         <a id="sheetLink" class="btn" href="#" target="_blank" rel="noopener">Google Sheets ↗</a>
-        <button class="btn" onclick="syncSheets()">Sync Sheets</button>
-        <button class="btn btn-soft" onclick="exportFlutter()">Export Flutter JSON</button>
+        <button class="btn" onclick="syncSheets()">Sync</button>
+        <button class="btn btn-soft" onclick="exportFlutter()">Export JSON</button>
       </div>
     </header>
 
     <main class="content">
-      <section class="kpi-grid">
-        <div class="kpi-card">
-          <div class="kpi-label">Penyakit Kulit & Alergi</div>
-          <div id="kpiPenyakit" class="kpi-value">—</div>
-          <div class="kpi-sub">Alergi + Pembanding Non-Alergi</div>
-        </div>
-        <div class="kpi-card">
-          <div class="kpi-label">Indikator & Rules</div>
-          <div id="kpiRules" class="kpi-value">—</div>
-          <div class="kpi-sub">Forward Chaining + CF</div>
-        </div>
-        <div class="kpi-card">
-          <div class="kpi-label">Pemicu Makanan</div>
-          <div id="kpiMakanan" class="kpi-value">—</div>
-          <div class="kpi-sub">14 BPOM + Histamin/Aditif</div>
-        </div>
-        <div class="kpi-card">
-          <div class="kpi-label">Skincare INCI</div>
-          <div id="kpiSkincare" class="kpi-value">—</div>
-          <div class="kpi-sub">OCR Alergen & Iritan</div>
-        </div>
-      </section>
+      <!-- DASHBOARD VIEW -->
+      <div id="dashboardView" style="display:flex;flex-direction:column;gap:16px;">
+        <section class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-label">Penyakit Kulit & Alergi</div>
+            <div id="kpiPenyakit" class="kpi-value">—</div>
+            <div class="kpi-sub">Alergi + Pembanding</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Indikator & Rules</div>
+            <div id="kpiRules" class="kpi-value">—</div>
+            <div class="kpi-sub">Forward Chaining</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Pemicu Makanan</div>
+            <div id="kpiMakanan" class="kpi-value">—</div>
+            <div class="kpi-sub">14 BPOM + Histamin</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Skincare INCI</div>
+            <div id="kpiSkincare" class="kpi-value">—</div>
+            <div class="kpi-sub">Alergen & Iritan OCR</div>
+          </div>
+        </section>
 
-      <section class="table-card">
+        <section class="charts-grid">
+          <div class="chart-card">
+            <div class="chart-header">
+              <div class="chart-title">Distribusi Total Dataset</div>
+              <div class="chart-sub">Jumlah record per sheet</div>
+            </div>
+            <div class="chart-box"><canvas id="chartOverview"></canvas></div>
+          </div>
+
+          <div class="chart-card">
+            <div class="chart-header">
+              <div class="chart-title">Kategori Penyakit Kulit & Alergi</div>
+              <div class="chart-sub">Proporsi kondisi & pembanding</div>
+            </div>
+            <div class="chart-box"><canvas id="chartPenyakit"></canvas></div>
+          </div>
+
+          <div class="chart-card full">
+            <div class="chart-header">
+              <div class="chart-title">Distribusi Skor Risiko Bahan Skincare (INCI)</div>
+              <div class="chart-sub">Skala 1 (Rendah) – 5 (Kritis / Alergen Utama)</div>
+            </div>
+            <div class="chart-box" style="height:210px;"><canvas id="chartSkincare"></canvas></div>
+          </div>
+        </section>
+
+        <section class="chart-card">
+          <div class="chart-header">
+            <div class="chart-title">Protokol Darurat (Red Flags)</div>
+            <div class="chart-sub">Kondisi wajib rujuk IGD / dokter segera</div>
+          </div>
+          <div id="redflagList" class="redflag-list"></div>
+        </section>
+      </div>
+
+      <!-- TABLE VIEW -->
+      <section id="tableView" class="table-card hidden">
         <div class="table-toolbar">
-          <input id="searchInput" class="search-input" type="text" placeholder="Cari ID, nama penyakit, gejala, makanan, atau bahan INCI..." oninput="renderTable()" />
+          <input id="searchInput" class="search-input" type="text" placeholder="Cari ID, nama, gejala, makanan, atau bahan INCI..." oninput="renderTable()" />
           <button class="btn btn-primary" onclick="openModal(-1)">+ Tambah Data</button>
         </div>
         <div class="table-scroll">
@@ -563,7 +596,7 @@
       <div id="modalFields" style="display:flex;flex-direction:column;gap:10px;"></div>
       <div class="modal-footer">
         <button class="btn" onclick="closeModal()">Batal</button>
-        <button id="saveBtn" class="btn btn-primary" onclick="saveRow()">Simpan ke Google Sheets</button>
+        <button id="saveBtn" class="btn btn-primary" onclick="saveRow()">Simpan ke Sheets</button>
       </div>
     </div>
   </div>
@@ -573,19 +606,32 @@
   <script>
     let meta = null;
     let staticBundle = null;
-    let activeTab = null;
+    let allSheets = {};
+    let activeTab = 'dashboard';
     let currentData = { headers: [], rows: [] };
     let editingIdx = -1;
+    let charts = {};
 
     function showToast(msg) {
       const el = document.getElementById('toast');
       el.textContent = msg;
       el.classList.add('show');
-      setTimeout(() => el.classList.remove('show'), 3200);
+      setTimeout(() => el.classList.remove('show'), 3000);
+    }
+
+    function toggleSidebar(open) {
+      document.getElementById('sidebar').classList.toggle('open', open);
+      document.getElementById('sidebarOverlay').classList.toggle('open', open);
+    }
+
+    function updateSource(src) {
+      document.getElementById('sourceLabel').textContent =
+        src === 'google_sheets' ? 'LIVE: Google Sheets'
+        : src === 'google_sheets_snapshot' ? 'Synced: Google Sheets'
+        : 'Local CSV';
     }
 
     function updateKpis() {
-      if (!meta) return;
       const c = meta.counts || {};
       document.getElementById('kpiPenyakit').textContent = c['1_Penyakit_Kulit_Alergi'] ?? 0;
       document.getElementById('kpiRules').textContent = `${c['2_Indikator_Gejala'] ?? 0} / ${c['5_Rules_Forward_Chaining'] ?? 0}`;
@@ -593,13 +639,13 @@
       document.getElementById('kpiSkincare').textContent = c['4_Skincare_INCI'] ?? 0;
     }
 
-    function updateSource(src) {
-      document.getElementById('sourceLabel').textContent =
-        src === 'google_sheets'
-          ? 'LIVE: Google Sheets'
-          : src === 'google_sheets_snapshot'
-            ? 'Synced: Google Sheets'
-            : 'Fallback: Local CSV';
+    async function fetchSheetData(tabId) {
+      if (staticBundle) return staticBundle.sheets[tabId];
+      if (allSheets[tabId]) return allSheets[tabId];
+      const res = await fetch('/api/sheets/' + encodeURIComponent(tabId));
+      const data = await res.json();
+      allSheets[tabId] = data;
+      return data;
     }
 
     async function init() {
@@ -611,17 +657,18 @@
         const res = await fetch('/data.json');
         staticBundle = await res.json();
         meta = staticBundle.meta;
+        allSheets = staticBundle.sheets;
       }
       document.getElementById('sheetLink').href = meta.spreadsheet_url;
       updateSource(meta.source);
       updateKpis();
       renderTabs();
-      if (meta.tabs.length > 0) selectTab(meta.tabs[0].id);
+      await renderDashboardCharts();
     }
 
     function renderTabs() {
-      const list = document.getElementById('tabList');
-      list.innerHTML = meta.tabs.map(t => `
+      document.getElementById('navDashboard').classList.toggle('active', activeTab === 'dashboard');
+      document.getElementById('tabList').innerHTML = meta.tabs.map(t => `
         <button class="tab-btn ${t.id === activeTab ? 'active' : ''}" onclick="selectTab('${t.id}')">
           <span>${t.label}</span>
           <span class="tab-badge">${meta.counts[t.id] ?? 0}</span>
@@ -629,9 +676,14 @@
       `).join('');
     }
 
-    function toggleSidebar(open) {
-      document.getElementById('sidebar').classList.toggle('open', open);
-      document.getElementById('sidebarOverlay').classList.toggle('open', open);
+    async function showDashboard() {
+      toggleSidebar(false);
+      activeTab = 'dashboard';
+      document.getElementById('activeTitle').textContent = 'Dashboard Ringkasan';
+      document.getElementById('dashboardView').classList.remove('hidden');
+      document.getElementById('tableView').classList.add('hidden');
+      renderTabs();
+      await renderDashboardCharts();
     }
 
     async function selectTab(tabId) {
@@ -639,18 +691,116 @@
       activeTab = tabId;
       const tabObj = meta.tabs.find(t => t.id === tabId);
       if (tabObj) document.getElementById('activeTitle').textContent = tabObj.label;
+      document.getElementById('dashboardView').classList.add('hidden');
+      document.getElementById('tableView').classList.remove('hidden');
       renderTabs();
-      if (staticBundle) {
-        currentData = staticBundle.sheets[tabId];
-        updateSource(currentData.source);
-        renderTable();
-        return;
-      }
-      document.getElementById('tableBody').innerHTML = '<tr><td colspan="12" style="color:#64748b;padding:24px;">Memuat data dari Google Sheets...</td></tr>';
-      const res = await fetch('/api/sheets/' + encodeURIComponent(tabId));
-      currentData = await res.json();
-      updateSource(currentData.source);
+      document.getElementById('tableBody').innerHTML = '<tr><td colspan="12" style="color:#64748b;padding:24px;">Memuat data...</td></tr>';
+      currentData = await fetchSheetData(tabId);
       renderTable();
+    }
+
+    async function renderDashboardCharts() {
+      const [penyakit, skincare, redflags] = await Promise.all([
+        fetchSheetData('1_Penyakit_Kulit_Alergi'),
+        fetchSheetData('4_Skincare_INCI'),
+        fetchSheetData('6_Red_Flags_Darurat'),
+      ]);
+
+      Object.values(charts).forEach(ch => ch && ch.destroy());
+
+      // 1. Overview Bar Chart
+      const labels = ['Penyakit', 'Indikator', 'Makanan', 'Skincare', 'Rules', 'Red Flags'];
+      const vals = meta.tabs.map(t => meta.counts[t.id] ?? 0);
+      charts.overview = new Chart(document.getElementById('chartOverview'), {
+        type: 'bar',
+        data: {
+          labels,
+          datasets: [{
+            label: 'Jumlah Data',
+            data: vals,
+            backgroundColor: ['#0d9488', '#0ea5e9', '#f59e0b', '#6366f1', '#14b8a6', '#e11d48'],
+            borderRadius: 7,
+            maxBarThickness: 38,
+          }],
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+          scales: {
+            y: { beginAtZero: true, grid: { color: '#f1f5f9' }, ticks: { font: { family: 'JetBrains Mono', size: 11 } } },
+            x: { grid: { display: false }, ticks: { font: { family: 'Plus Jakarta Sans', size: 11 } } },
+          },
+        },
+      });
+
+      // 2. Kategori Penyakit Doughnut
+      const katCounts = {};
+      (penyakit.rows || []).forEach(r => {
+        const k = (r[3] || 'Lainnya').startsWith('Differential') ? 'Pembanding Non-Alergi' : (r[3] || 'Lainnya');
+        katCounts[k] = (katCounts[k] || 0) + 1;
+      });
+      charts.penyakit = new Chart(document.getElementById('chartPenyakit'), {
+        type: 'doughnut',
+        data: {
+          labels: Object.keys(katCounts),
+          datasets: [{
+            data: Object.values(katCounts),
+            backgroundColor: ['#0d9488', '#0ea5e9', '#6366f1', '#f59e0b', '#10b981', '#e11d48', '#8b5cf6', '#64748b'],
+            borderWidth: 2,
+            borderColor: '#ffffff',
+          }],
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          cutout: '62%',
+          plugins: {
+            legend: { position: 'right', labels: { boxWidth: 10, font: { family: 'Plus Jakarta Sans', size: 11 } } },
+          },
+        },
+      });
+
+      // 3. Skincare Risk Score Bar
+      const riskMap = { '5': 0, '4': 0, '3': 0, '2': 0, '1': 0 };
+      (skincare.rows || []).forEach(r => {
+        const s = String(r[5] || '3').trim();
+        if (riskMap[s] !== undefined) riskMap[s]++;
+      });
+      charts.skincare = new Chart(document.getElementById('chartSkincare'), {
+        type: 'bar',
+        data: {
+          labels: ['Skor 5 (Kritis)', 'Skor 4 (Tinggi)', 'Skor 3 (Sedang)', 'Skor 2 (Rendah)', 'Skor 1 (Minimal)'],
+          datasets: [{
+            label: 'Jumlah Bahan INCI',
+            data: [riskMap['5'], riskMap['4'], riskMap['3'], riskMap['2'], riskMap['1']],
+            backgroundColor: ['#e11d48', '#f97316', '#f59e0b', '#0ea5e9', '#10b981'],
+            borderRadius: 7,
+            maxBarThickness: 44,
+          }],
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+          scales: {
+            y: { beginAtZero: true, grid: { color: '#f1f5f9' }, ticks: { stepSize: 5, font: { family: 'JetBrains Mono', size: 11 } } },
+            x: { grid: { display: false }, ticks: { font: { family: 'Plus Jakarta Sans', size: 11 } } },
+          },
+        },
+      });
+
+      // 4. Red Flags list
+      document.getElementById('redflagList').innerHTML = (redflags.rows || []).map(r => `
+        <div class="redflag-item">
+          <div class="redflag-top">
+            <span class="redflag-id">${escapeHtml(r[0])}</span>
+            <span class="redflag-lvl">${escapeHtml(r[2])}</span>
+          </div>
+          <div class="redflag-text">${escapeHtml(r[1])}</div>
+          <div class="redflag-act">${escapeHtml(r[4])}</div>
+        </div>
+      `).join('');
     }
 
     function escapeHtml(s) {
@@ -659,19 +809,17 @@
 
     function renderTable() {
       const q = document.getElementById('searchInput').value.trim().toLowerCase();
-      const head = document.getElementById('tableHead');
-      const body = document.getElementById('tableBody');
-      head.innerHTML = '<tr>' + currentData.headers.map(h => `<th>${h}</th>`).join('') + '<th>Aksi</th></tr>';
-
+      document.getElementById('tableHead').innerHTML =
+        '<tr>' + currentData.headers.map(h => `<th>${h}</th>`).join('') + '<th>Aksi</th></tr>';
       const filtered = currentData.rows
         .map((r, idx) => ({ r, idx }))
         .filter(({ r }) => !q || r.some(c => String(c).toLowerCase().includes(q)));
 
+      const body = document.getElementById('tableBody');
       if (!filtered.length) {
         body.innerHTML = `<tr><td colspan="${currentData.headers.length + 1}" style="color:#64748b;padding:24px;">Tidak ada data yang cocok.</td></tr>`;
         return;
       }
-
       body.innerHTML = filtered.map(({ r, idx }) => `
         <tr>
           ${r.map((c, ci) => ci === 0 ? `<td><span class="id-pill">${escapeHtml(c)}</span></td>` : `<td>${escapeHtml(c)}</td>`).join('')}
@@ -682,7 +830,7 @@
 
     function openModal(idx) {
       editingIdx = idx;
-      document.getElementById('modalTitle').textContent = idx === -1 ? `Tambah Data — ${activeTab}` : `Edit Baris #${idx + 2} — ${activeTab}`;
+      document.getElementById('modalTitle').textContent = idx === -1 ? `Tambah Data — ${activeTab}` : `Edit Baris #${idx + 2}`;
       const row = idx === -1 ? currentData.headers.map(() => '') : currentData.rows[idx];
       document.getElementById('modalFields').innerHTML = currentData.headers.map((h, i) => `
         <div class="field">
@@ -696,11 +844,13 @@
       document.getElementById('modalBackdrop').classList.add('open');
     }
 
-    function closeModal() {
-      document.getElementById('modalBackdrop').classList.remove('open');
-    }
+    function closeModal() { document.getElementById('modalBackdrop').classList.remove('open'); }
 
     async function saveRow() {
+      if (staticBundle) {
+        showToast('Mode Vercel read-only. Edit langsung di Google Sheets atau jalankan server lokal.');
+        return;
+      }
       const btn = document.getElementById('saveBtn');
       btn.disabled = true;
       btn.textContent = 'Menyimpan...';
@@ -717,7 +867,8 @@
         const data = await res.json();
         if (!res.ok) throw new Error(data.error || 'Gagal menyimpan');
         closeModal();
-        showToast('Tersimpan langsung ke Google Sheets!');
+        delete allSheets[activeTab];
+        showToast('Tersimpan ke Google Sheets!');
         await selectTab(activeTab);
         meta.counts[activeTab] = currentData.rows.length;
         updateKpis();
@@ -726,27 +877,36 @@
         showToast('Error: ' + err.message);
       } finally {
         btn.disabled = false;
-        btn.textContent = 'Simpan ke Google Sheets';
+        btn.textContent = 'Simpan ke Sheets';
       }
     }
 
     async function syncSheets() {
-      showToast('Menyinkronkan 6 tab dari Google Sheets...');
+      if (staticBundle) {
+        showToast('Data Vercel memakai snapshot Google Sheets terbaru.');
+        return;
+      }
+      showToast('Menyinkronkan dari Google Sheets...');
       const res = await fetch('/api/sync', { method: 'POST' });
       const data = await res.json();
+      allSheets = {};
       updateSource(data.source);
       meta.counts = data.counts;
       updateKpis();
       renderTabs();
-      await selectTab(activeTab);
-      showToast('Sync selesai (' + data.source + ')');
+      if (activeTab === 'dashboard') await renderDashboardCharts();
+      else await selectTab(activeTab);
+      showToast('Sync selesai!');
     }
 
     async function exportFlutter() {
-      showToast('Meng-export ke Flutter allergens.json...');
+      if (staticBundle) {
+        showToast('Export Flutter JSON hanya aktif saat server lokal berjalan.');
+        return;
+      }
       const res = await fetch('/api/export-flutter', { method: 'POST' });
       const data = await res.json();
-      showToast(res.ok ? 'Sukses export ke allergens.json!' : 'Gagal export: ' + (data.error || 'unknown'));
+      showToast(res.ok ? 'Sukses export ke allergens.json!' : 'Gagal: ' + (data.error || 'unknown'));
     }
 
     init();
