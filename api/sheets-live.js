@@ -48,7 +48,11 @@ function parseCsvRows(text) {
     if (row.some((v) => v.trim() !== '')) rows.push(row);
   }
   if (!rows.length) return { headers: [], rows: [] };
-  const headers = rows[0].map((h) => h.trim());
+  const rawHeaders = rows[0].map((h) => h.trim());
+  while (rawHeaders.length && !rawHeaders[rawHeaders.length - 1]) {
+    rawHeaders.pop();
+  }
+  const headers = rawHeaders;
   const dataRows = rows.slice(1).map((r) =>
     headers.map((_, idx) => (r[idx] ?? '').trim())
   );
