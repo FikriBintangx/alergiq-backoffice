@@ -15,8 +15,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 PUBLIC_DIR = ROOT / "public"
-FLUTTER_JSON = Path("/Users/biru/.gemini/antigravity/scratch/alergen_ver2/assets/data/allergens.json")
-LOCAL_CSV_DIR = Path("/Users/biru/.gemini/antigravity/scratch/alergen_ver2/dataset/csv")
+FLUTTER_JSON = Path("/Users/biru/Documents/semester_5/sistem-packar/alergen_ver2/assets/data/allergens.json")
+LOCAL_CSV_DIR = Path("/Users/biru/Documents/semester_5/sistem-packar/alergen_ver2/dataset/csv")
 
 SPREADSHEET_ID = os.environ.get(
     "SPREADSHEET_ID",
@@ -31,6 +31,7 @@ TABS = [
     {"id": "4_Skincare_INCI", "label": "Skincare INCI", "json_key": "skincare_inci"},
     {"id": "5_Rules_Forward_Chaining", "label": "Rules Forward Chaining", "json_key": "rules"},
     {"id": "6_Red_Flags_Darurat", "label": "Red Flags Darurat", "json_key": "red_flags"},
+    {"id": "7_Visual_Patterns", "label": "Visual Patterns", "json_key": "visual_patterns"},
 ]
 TAB_MAP = {t["id"]: t for t in TABS}
 
